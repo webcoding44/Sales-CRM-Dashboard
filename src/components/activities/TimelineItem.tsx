@@ -13,7 +13,7 @@ export function TimelineItem({ item, isLast }: TimelineItemProps) {
   const Icon = item.icon;
 
   return (
-    <li className="group relative flex gap-3 pb-4 last:pb-0">
+    <li className="group relative flex gap-3 pb-3 last:pb-0">
       {!isLast && <span className="absolute top-8 bottom-0 left-[13px] w-px bg-gradient-to-b from-white/15 to-white/[0.03]" />}
       <span
         className={cn(

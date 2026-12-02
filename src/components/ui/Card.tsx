@@ -17,10 +17,10 @@ export function Card({ title, action, headerRight, className, bodyClassName, chi
   const hasHeader = title || action || headerRight;
 
   return (
-    <section data-animate className={cn("surface flex flex-col p-4", className)}>
+    <section data-animate className={cn("surface flex min-w-0 flex-col p-4 sm:p-5", className)}>
       {hasHeader && (
-        <header className="mb-3 flex items-center justify-between gap-3">
-          {title && <h2 className="text-[13px] font-semibold tracking-tight text-white">{title}</h2>}
+        <header className="mb-4 flex items-center justify-between gap-3 border-b border-white/[0.055] pb-3.5">
+          {title && <h2 className="text-sm font-semibold tracking-[-0.02em] text-white">{title}</h2>}
           <div className="flex items-center gap-2">
             {headerRight}
             {action && (

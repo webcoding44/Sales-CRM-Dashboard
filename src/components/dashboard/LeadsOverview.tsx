@@ -30,7 +30,7 @@ export function LeadsOverview() {
         </div>
 
         <div className="flex items-center gap-5">
-          <DonutChart segments={segments} size={118} thickness={20} />
+          <DonutChart segments={segments} size={100} thickness={17} />
           <ul className="space-y-1.5 text-[11px]">
             {LEAD_FUNNEL.map((stage) => (
               <li key={stage.id} className="flex items-center gap-2">

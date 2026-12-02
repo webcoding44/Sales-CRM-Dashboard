@@ -7,10 +7,10 @@ import {
   LayoutGrid,
   LineChart,
   Plug,
-  Settings,
   Target,
   UserSquare2,
   Activity,
+  Settings,
 } from "lucide-react";
 import type { NavItem } from "@/types";
 
@@ -20,7 +20,7 @@ export const MAIN_NAV: NavItem[] = [
     href: "/",
     icon: LayoutGrid,
     title: "Sales Dashboard",
-    subtitle: "Welcome back, Alex! Here's what's happening with your sales today.",
+    subtitle: "Your sales performance, at a glance.",
   },
   {
     label: "Leads",
@@ -89,13 +89,6 @@ export const MAIN_NAV: NavItem[] = [
 
 export const SECONDARY_NAV: NavItem[] = [
   {
-    label: "Settings",
-    href: "/settings",
-    icon: Settings,
-    title: "Settings",
-    subtitle: "Manage your profile, notifications and workspace.",
-  },
-  {
     label: "Integrations",
     href: "/integrations",
     icon: Plug,
@@ -104,7 +97,15 @@ export const SECONDARY_NAV: NavItem[] = [
   },
 ];
 
-export const ALL_NAV: NavItem[] = [...MAIN_NAV, ...SECONDARY_NAV];
+const SETTINGS_NAV_ITEM: NavItem = {
+  label: "Settings",
+  href: "/settings",
+  icon: Settings,
+  title: "Settings",
+  subtitle: "Manage your profile, notifications and workspace.",
+};
+
+export const ALL_NAV: NavItem[] = [...MAIN_NAV, ...SECONDARY_NAV, SETTINGS_NAV_ITEM];
 
 export const USER = {
   name: "Alex Morgan",

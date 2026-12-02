@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import gsap from "gsap";
 import { Bell, ShieldCheck, User } from "lucide-react";
 import { Card } from "@/components/ui/Card";
@@ -19,6 +19,17 @@ const TABS = [
 export function SettingsView() {
   const [active, setActive] = useState<(typeof TABS)[number]["id"]>("profile");
   const Panel = TABS.find((t) => t.id === active)!.panel;
+
+  useEffect(() => {
+    const syncTabWithHash = () => {
+      const selectedTab = TABS.find((tab) => tab.id === window.location.hash.slice(1));
+      if (selectedTab) setActive(selectedTab.id);
+    };
+
+    syncTabWithHash();
+    window.addEventListener("hashchange", syncTabWithHash);
+    return () => window.removeEventListener("hashchange", syncTabWithHash);
+  }, []);
 
   const panelRef = useGsapScope<HTMLDivElement>((el) => {
     gsap.from(el, { opacity: 0, y: 14, duration: 0.45, ease: "power3.out", clearProps: "transform,opacity" });

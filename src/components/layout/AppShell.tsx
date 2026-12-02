@@ -11,11 +11,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen lg:pl-[13.25rem]">
+    <div className="min-h-screen lg:pl-[14.5rem]">
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col bg-ink-950/25">
         <Topbar onMenu={() => setMenuOpen(true)} />
-        <main className="flex-1 px-4 pb-10 sm:px-6">
+        <main className="mx-auto w-full min-w-0 max-w-[1900px] flex-1 px-4 pb-10 sm:px-6 lg:px-9">
           <PageToolbar />
           <PageTransition>{children}</PageTransition>
         </main>

@@ -16,12 +16,12 @@ interface ToneStyle {
  */
 export const TONES: Record<Tone, ToneStyle> = {
   teal: {
-    hex: "#2dd4bf",
-    text: "text-teal-300",
-    bg: "bg-teal-400/15",
-    border: "border-teal-400/40",
-    solid: "bg-teal-400",
-    ring: "ring-teal-400/30",
+    hex: "#dfbd7d",
+    text: "text-brand-300",
+    bg: "bg-brand-400/15",
+    border: "border-brand-400/40",
+    solid: "bg-brand-400",
+    ring: "ring-brand-400/30",
   },
   red: {
     hex: "#f87171",

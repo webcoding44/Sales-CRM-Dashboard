@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SalesFlow — Sales CRM Dashboard",
-  description: "A modern, animated sales CRM dashboard built with Next.js, Tailwind CSS and GSAP.",
+  title: "SalesFlow — Revenue Workspace",
+  description: "A refined sales workspace for managing your pipeline, customers, and revenue.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

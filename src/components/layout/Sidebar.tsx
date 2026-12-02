@@ -2,13 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import gsap from "gsap";
-import { useGsapScope } from "@/hooks/useGsapScope";
 import { MAIN_NAV, SECONDARY_NAV } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types";
 import { Logo } from "./Logo";
-import { UpgradeCard } from "./UpgradeCard";
 
 interface SidebarProps {
   open: boolean;
@@ -24,17 +21,17 @@ function NavLink({ item, active, onClick }: { item: NavItem; active: boolean; on
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-all duration-200",
+        "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[12px] font-medium transition-all duration-200",
         active
-          ? "bg-gradient-to-r from-brand-400/20 to-brand-400/5 text-white shadow-[inset_0_0_0_1px_rgba(45,212,191,0.22)]"
-          : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100",
+          ? "bg-gradient-to-r from-brand-400/[0.14] to-brand-400/[0.025] text-white shadow-[inset_0_0_0_1px_rgba(223,189,125,0.18)]"
+          : "text-slate-400 hover:bg-white/[0.035] hover:text-slate-100",
       )}
     >
-      {active && <span className="absolute top-2 bottom-2 left-0 w-0.5 rounded-full bg-brand-400" />}
+      {active && <span className="absolute top-2.5 bottom-2.5 left-0 w-0.5 rounded-full bg-brand-300 shadow-[0_0_12px_rgba(223,189,125,0.5)]" />}
       <Icon
         className={cn(
-          "h-4 w-4 transition-transform duration-200 group-hover:scale-110",
-          active ? "text-brand-300" : "text-slate-500 group-hover:text-slate-300",
+          "h-[17px] w-[17px] transition-all duration-200 group-hover:scale-105",
+          active ? "text-brand-200" : "text-slate-500 group-hover:text-slate-300",
         )}
       />
       {item.label}
@@ -44,17 +41,6 @@ function NavLink({ item, active, onClick }: { item: NavItem; active: boolean; on
 
 export function Sidebar({ open, onClose }: SidebarProps) {
   const pathname = usePathname();
-
-  const ref = useGsapScope<HTMLElement>((el) => {
-    gsap.from(el.querySelectorAll("[data-nav]"), {
-      x: -18,
-      opacity: 0,
-      duration: 0.55,
-      stagger: 0.04,
-      ease: "power3.out",
-      delay: 0.1,
-    });
-  }, []);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -68,29 +54,27 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         )}
       />
       <aside
-        ref={ref}
+        aria-label="Sidebar"
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[13.25rem] flex-col border-r border-white/[0.06] bg-ink-900/95 px-3 pt-5 pb-4 backdrop-blur-xl transition-transform duration-300 lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[14.5rem] flex-col border-r border-brand-300/[0.09] bg-ink-900/95 px-3.5 pt-6 pb-5 shadow-[16px_0_50px_-36px_rgba(0,0,0,0.9)] backdrop-blur-2xl transition-transform duration-300 lg:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full",
         )}
       >
-        <div className="px-2 pb-6">
+        <div className="mx-1 mb-6 border-b border-white/[0.06] px-2 pb-5">
           <Logo />
         </div>
 
-        <nav className="flex-1 space-y-0.5 overflow-y-auto pr-0.5" aria-label="Main">
+        <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto px-0.5" aria-label="Main">
+          <p className="mb-2 px-3 text-[9px] font-semibold tracking-[0.18em] text-slate-500 uppercase">Workspace</p>
           {MAIN_NAV.map((item) => (
             <NavLink key={item.href} item={item} active={isActive(item.href)} onClick={onClose} />
           ))}
-          <div className="my-3 border-t border-white/[0.06]" />
+          <div className="my-5 border-t border-white/[0.06]" />
+          <p className="mb-2 px-3 text-[9px] font-semibold tracking-[0.18em] text-slate-500 uppercase">Connected tools</p>
           {SECONDARY_NAV.map((item) => (
             <NavLink key={item.href} item={item} active={isActive(item.href)} onClick={onClose} />
           ))}
         </nav>
-
-        <div className="pt-4">
-          <UpgradeCard />
-        </div>
       </aside>
     </>
   );

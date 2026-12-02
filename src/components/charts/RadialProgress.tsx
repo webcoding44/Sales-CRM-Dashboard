@@ -32,11 +32,11 @@ export function RadialProgress({ value, size = 150, thickness = 12, children }: 
       <svg ref={ref} viewBox={`0 0 ${size} ${size}`} className="-rotate-90" role="img" aria-label={`${value}% complete`}>
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#5eead4" />
-            <stop offset="100%" stopColor="#0ea5e9" />
+            <stop offset="0%" stopColor="#f3dfb7" />
+            <stop offset="100%" stopColor="#c99c52" />
           </linearGradient>
         </defs>
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(148,197,255,0.1)" strokeWidth={thickness} />
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgba(223,189,125,0.11)" strokeWidth={thickness} />
         <circle
           data-progress
           cx={size / 2}
@@ -48,7 +48,7 @@ export function RadialProgress({ value, size = 150, thickness = 12, children }: 
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={target}
-          style={{ filter: "drop-shadow(0 0 8px rgba(45,212,191,0.55))" }}
+          style={{ filter: "drop-shadow(0 0 8px rgba(223,189,125,0.4))" }}
         />
       </svg>
       {children && <div className="absolute inset-0 flex flex-col items-center justify-center">{children}</div>}

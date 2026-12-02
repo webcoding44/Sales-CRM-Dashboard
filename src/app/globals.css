@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink-950: #040b17;
-  --color-ink-900: #071324;
-  --color-ink-850: #0a1a2f;
-  --color-ink-800: #0d2038;
-  --color-ink-700: #132a47;
-  --color-ink-600: #1b3658;
-  --color-brand-300: #5eead4;
-  --color-brand-400: #2dd4bf;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --color-ink-950: #0b0e0d;
+  --color-ink-900: #111615;
+  --color-ink-850: #171d1b;
+  --color-ink-800: #1d2522;
+  --color-ink-700: #29332e;
+  --color-ink-600: #39443d;
+  --color-brand-300: #f3dfb7;
+  --color-brand-400: #dfbd7d;
+  --color-brand-500: #c99c52;
+  --color-brand-600: #a97b38;
+  --font-sans: "Aptos", "Segoe UI Variable", "Inter", "Avenir Next", ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 :root {
   color-scheme: dark;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 html,
@@ -27,75 +28,76 @@ body {
 body {
   background-color: var(--color-ink-950);
   background-image:
-    radial-gradient(1100px 600px at 85% -10%, rgba(20, 184, 166, 0.12), transparent 60%),
-    radial-gradient(900px 600px at -10% 110%, rgba(59, 130, 246, 0.1), transparent 60%);
+    radial-gradient(1000px 620px at 82% -18%, rgba(201, 156, 82, 0.1), transparent 62%),
+    radial-gradient(800px 560px at -12% 100%, rgba(74, 105, 83, 0.1), transparent 64%);
   background-attachment: fixed;
-  color: #e6edf7;
+  color: #f0eee7;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Glass card surface used across every module */
 @utility surface {
-  background: linear-gradient(180deg, rgba(16, 36, 62, 0.78), rgba(9, 22, 40, 0.88));
-  border: 1px solid rgba(148, 197, 255, 0.09);
-  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(31, 39, 35, 0.96), rgba(17, 22, 20, 0.98));
+  border: 1px solid rgba(223, 189, 125, 0.12);
+  border-radius: 18px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 18px 40px -22px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(10px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 24px 60px -34px rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(16px);
 }
 
 @utility surface-hover {
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 0.28s cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
   &:hover {
-    transform: translateY(-3px);
-    border-color: rgba(45, 212, 191, 0.35);
+    transform: translateY(-4px);
+    border-color: rgba(223, 189, 125, 0.32);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.05),
-      0 24px 44px -20px rgba(20, 184, 166, 0.35);
+      inset 0 1px 0 rgba(255, 255, 255, 0.055),
+      0 28px 54px -24px rgba(0, 0, 0, 0.85),
+      0 0 24px -16px rgba(223, 189, 125, 0.34);
   }
 }
 
 @utility field {
   width: 100%;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 197, 255, 0.12);
-  background: rgba(5, 14, 28, 0.6);
-  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid rgba(223, 189, 125, 0.13);
+  background: rgba(9, 13, 12, 0.72);
+  padding: 0.65rem 0.9rem;
   font-size: 0.8125rem;
-  color: #e6edf7;
+  color: #f0eee7;
   outline: none;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
   &::placeholder {
-    color: #64748b;
+    color: #778078;
   }
   &:focus {
-    border-color: rgba(45, 212, 191, 0.6);
-    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.12);
+    border-color: rgba(223, 189, 125, 0.62);
+    box-shadow: 0 0 0 3px rgba(223, 189, 125, 0.12);
   }
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #1b3658 transparent;
+  scrollbar-color: #39443d transparent;
 }
 
 ::selection {
-  background: rgba(45, 212, 191, 0.3);
+  background: rgba(223, 189, 125, 0.32);
 }
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55);
+    box-shadow: 0 0 0 0 rgba(223, 189, 125, 0.48);
   }
   100% {
-    box-shadow: 0 0 0 10px rgba(45, 212, 191, 0);
+    box-shadow: 0 0 0 10px rgba(223, 189, 125, 0);
   }
 }
 
@@ -104,7 +106,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pulse-ring {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

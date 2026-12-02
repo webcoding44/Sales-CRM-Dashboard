@@ -20,7 +20,7 @@ export function SalesTargetProgress() {
     <Card title="Sales Target Progress" className="h-full">
       <div className="flex h-full flex-col justify-between gap-3">
         <div className="flex items-center gap-4">
-          <RadialProgress value={percent} size={128} thickness={11}>
+          <RadialProgress value={percent} size={108} thickness={10}>
             <CountUp value={percent} suffix="%" className="text-[26px] leading-none font-bold text-white" />
             <span className="mt-1 text-[10px] text-slate-400">of ${target.toFixed(2)}M</span>
           </RadialProgress>

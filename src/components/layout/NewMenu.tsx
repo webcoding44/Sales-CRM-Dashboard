@@ -62,7 +62,7 @@ export function NewMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-9 items-center gap-2 rounded-lg bg-gradient-to-b from-brand-400 to-brand-600 px-4 text-[12px] font-semibold text-ink-950 shadow-[0_8px_24px_-8px_rgba(20,184,166,0.8)] transition-all hover:brightness-110 active:scale-[0.97]"
+        className="flex h-10 items-center gap-2 rounded-xl bg-gradient-to-b from-brand-300 to-brand-500 px-4 text-[12px] font-semibold text-ink-950 shadow-[0_10px_26px_-12px_rgba(223,189,125,0.78)] transition-all hover:brightness-110 active:scale-[0.97]"
       >
         <Plus className="h-4 w-4" strokeWidth={3} />
         New

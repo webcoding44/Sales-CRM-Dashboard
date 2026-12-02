@@ -18,7 +18,7 @@ export function RevenueForecast() {
       <p className="mt-0.5 flex items-center gap-1.5 text-[10px] text-slate-500">
         <Delta value={FORECAST_SUMMARY.delta} /> vs last month
       </p>
-      <AreaChart data={FORECAST} className="mt-2 w-full" />
+      <AreaChart data={FORECAST} height={118} className="mt-2 w-full" />
       <div className="mt-1 flex items-center justify-center gap-5 text-[10px] text-slate-400">
         <span className="flex items-center gap-1.5">
           <span className="h-0.5 w-4 rounded bg-brand-400" /> Closed Won
